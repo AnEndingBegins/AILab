@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'widgets/ai_robot.dart';
 import '../viewmodel/home_providers.dart';
 import '../viewmodel/home_view_model.dart';
 
@@ -57,8 +58,8 @@ class HomePage extends ConsumerWidget {
             ),
             const SizedBox(height: 24),
             Container(
-              height: 244,
-              padding: const EdgeInsets.all(24),
+              height: 270,
+              padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(30),
                 gradient: const LinearGradient(
@@ -78,70 +79,87 @@ class HomePage extends ConsumerWidget {
                   ),
                 ],
               ),
-              child: Stack(
-                children: [
-                  Positioned(
-                    right: -32,
-                    top: 6,
-                    child: Container(
-                      width: 158,
-                      height: 158,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: RadialGradient(
-                          colors: [
-                            const Color(0xFF71F5D0).withValues(alpha: .34),
-                            Colors.transparent,
-                          ],
+              child: LayoutBuilder(
+                builder: (context, constraints) => Stack(
+                  children: [
+                    Positioned(
+                      right: -32,
+                      top: 6,
+                      child: Container(
+                        width: 158,
+                        height: 158,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: RadialGradient(
+                            colors: [
+                              const Color(0xFF71F5D0).withValues(alpha: .34),
+                              Colors.transparent,
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _Pill(),
-                      Spacer(),
-                      Text(
-                        '智能，在你手中。',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 28,
-                          height: 1.15,
-                          fontWeight: FontWeight.w700,
+                    Positioned(
+                      right: -10,
+                      bottom: -7,
+                      child: AiRobot(
+                        width: 148,
+                        height: 202,
+                        runStartOffset: Offset(
+                          -(constraints.maxWidth - 148 + 10),
+                          -(constraints.maxHeight - 202 + 7),
                         ),
                       ),
-                      SizedBox(height: 10),
-                      Text(
-                        '模型在设备本地运行，图片与语音留在手机。',
-                        style: TextStyle(
-                          color: Color(0xC7FFFFFF),
-                          fontSize: 14,
-                          height: 1.45,
-                        ),
-                      ),
-                      SizedBox(height: 20),
-                      Row(
+                    ),
+                    SizedBox(
+                      width: 190,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(
-                            Icons.offline_bolt_rounded,
-                            size: 16,
-                            color: Color(0xFF92EBD5),
-                          ),
-                          SizedBox(width: 6),
-                          Text(
-                            '离线推理 · 无需上传',
+                          const _Pill(),
+                          const Spacer(),
+                          const Text(
+                            '智能，在你手中。',
                             style: TextStyle(
-                              color: Color(0xE0FFFFFF),
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                              fontSize: 26,
+                              height: 1.15,
+                              fontWeight: FontWeight.w700,
                             ),
+                          ),
+                          const SizedBox(height: 10),
+                          const Text(
+                            '模型在设备本地运行，图片与语音留在手机。',
+                            style: TextStyle(
+                              color: Color(0xC7FFFFFF),
+                              fontSize: 14,
+                              height: 1.45,
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                          const Row(
+                            children: [
+                              Icon(
+                                Icons.offline_bolt_rounded,
+                                size: 16,
+                                color: Color(0xFF92EBD5),
+                              ),
+                              SizedBox(width: 6),
+                              Text(
+                                '离线推理 · 无需上传',
+                                style: TextStyle(
+                                  color: Color(0xE0FFFFFF),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
-                    ],
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 28),

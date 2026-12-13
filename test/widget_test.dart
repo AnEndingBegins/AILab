@@ -16,6 +16,16 @@ void main() {
     expect(find.text('图片文字识别'), findsOneWidget);
   });
 
+  testWidgets('robot greets and waves when tapped', (tester) async {
+    await tester.pumpWidget(
+      const ProviderScope(child: MaterialApp(home: HomePage())),
+    );
+    final robot = find.bySemanticsLabel('可点击的智能机器人');
+    expect(robot, findsOneWidget);
+    await tester.tap(robot);
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(find.text('嗨！今天想体验什么？'), findsOneWidget);
+  });
   testWidgets('shows animated branded startup screen', (tester) async {
     await tester.pumpWidget(const DemoApp());
     await tester.pump(const Duration(milliseconds: 500));
