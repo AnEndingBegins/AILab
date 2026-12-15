@@ -1,0 +1,27 @@
+[
+  {
+    "repo": "taobao-mnn/MNN-Pocket-0.3B-MNN",
+    "revision": "05e05fd35206c6b1f9c662e7c8e56af21cd6b836",
+    "destination": "pocket",
+    "files": ["config.json", "llm.mnn", "llm.mnn.weight", "llm_config.json", "tokenizer.mtok", "LICENSE.txt"]
+  },
+  {
+    "repo": "GilgameshWind/X-ASR-zh-en",
+    "revision": "689ff18c584d29910da37b6fe904db0c1489c9d1",
+    "destination": "x_asr",
+    "prefix": "deployment/models/chunk-160ms-model/",
+    "files": ["encoder-160ms.onnx", "decoder-160ms.onnx", "joiner-160ms.onnx", "tokens.txt"]
+  },
+  {
+    "repo": "OpenMOSS-Team/MOSS-TTS-Nano-100M-ONNX",
+    "revision": "1a901c370ea95b087bb36ed0b6e227c51c9801ef",
+    "destination": "moss/MOSS-TTS-Nano-100M-ONNX",
+    "files": ["browser_poc_manifest.json", "tts_browser_onnx_meta.json", "tokenizer.model", "moss_tts_prefill.onnx", "moss_tts_decode_step.onnx", "moss_tts_global_shared.data", "moss_tts_local_fixed_sampled_frame.onnx", "moss_tts_local_shared.data"]
+  },
+  {
+    "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+    "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+    "destination": "moss/MOSS-Audio-Tokenizer-Nano-ONNX",
+    "files": ["codec_browser_onnx_meta.json", "moss_audio_tokenizer_decode_full.onnx", "moss_audio_tokenizer_decode_step.onnx", "moss_audio_tokenizer_decode_shared.data"]
+  }
+]

@@ -1,5 +1,5 @@
 name: onnx_mobile_demo
-description: Flutter Android and iOS ONNX Runtime inference demo.
+description: Offline digital human with X-ASR, MNN Pocket and MOSS TTS Nano.
 publish_to: none
 version: 1.0.0+1
 
@@ -7,22 +7,11 @@ environment:
   sdk: ^3.11.1
 
 dependencies:
-  crypto: ^3.0.8
   flutter:
     sdk: flutter
-  flutter_paddle_ocr_v5: ^0.0.3
   flutter_riverpod: ^2.6.1
-  geolocator: ^14.1.2
   go_router: ^17.5.0
-  image_picker: ^1.2.4
-  llamadart: 0.27.0
-  llamadart_llama_cpp_flutter: 0.27.0
-  onnx_runtime_dart: ^0.10.7
-  path: ^1.9.1
   path_provider: ^2.1.6
-  record: ^6.2.1
-  sherpa_onnx: ^2.0.4
-  sqflite: ^2.4.2+1
 
 dev_dependencies:
   integration_test:
@@ -33,26 +22,3 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  assets:
-    - assets/models/ocr/PP-OCRv6_tiny_det.onnx
-    - assets/models/ocr/PP-OCRv6_tiny_rec.onnx
-    - assets/models/ocr/ppocr_keys_v6_tiny_utf8.txt
-    - assets/models/asr/encoder-epoch-99-avg-1.int8.onnx
-    - assets/models/asr/decoder-epoch-99-avg-1.int8.onnx
-    - assets/models/asr/joiner-epoch-99-avg-1.int8.onnx
-    - assets/models/asr/tokens.txt
-    - assets/models/attractions/
-    - assets/models/memory/
-    - assets/data/attractions.sqlite
-    - assets/data/regions.json
-    - assets/data/source_metadata.json
-    - assets/licenses/Apache-2.0.txt
-dependency_overrides:
-  sherpa_onnx:
-    path: packages/sherpa_onnx
-
-hooks:
-  user_defines:
-    llamadart:
-      llamadart_native_runtimes:
-        - llama_cpp

@@ -1,0 +1,6 @@
+MNN==3.6.2
+onnx==1.23.2
+onnxruntime==1.23.2
+numpy==2.5.5
+kaldi-native-fbank==1.23.3
+msvc-runtime==14.51.36231; sys_platform == 'win32'
