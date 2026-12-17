@@ -1,3 +1,5 @@
+#本应用主要用于探索AI应用开发及测试
+
 # Offline Flutter AI Demo
 
 A Flutter demonstration app for on-device OCR and Chinese speech recognition on Android and iOS. Images and audio are processed on the phone; no network connection is needed at runtime.
