@@ -1,4 +1,5 @@
 #本应用主要用于探索AI应用开发及测试
+#主分支main及轻量MNN分支
 
 # Offline Flutter AI Demo
 
